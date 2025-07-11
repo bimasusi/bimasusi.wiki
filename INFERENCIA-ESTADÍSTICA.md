@@ -76,7 +76,7 @@ Aquí encontrarás documentación estructurada para facilitar tu comprensión, p
 
 **Dra. Biviana M. Suárez Sierra**  
 Profesora del Área de Computación y Analítica  
-EAFIT – Departamento de Matemáticas  
+EAFIT – Escuela de Ciencias Aplicadas e Ingeniería  
 ✉️ bmsuarezs@eafit.edu.co 
 🌐 [Enlace a perfil académico]
 
