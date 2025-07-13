@@ -67,6 +67,7 @@ Con esta distinción clara entre dato observado y modelo probabilístico, estamo
 ---
  
 ### 1.2 Variable aleatoria
+#### 1.2.1 Variables y vectores aleatorios
 Consideramos un experimento aleatorio cuyos resultados pertenecen al espacio muestral Ω. Modelamos este proceso suponiendo que existe una terna $(\Omega, \mathcal{A}, P),$ donde:
 
 - $\Omega$ es el espacio muestra,  
@@ -78,10 +79,9 @@ A esta terna se le llama **espacio de probabilidad**.
 
 Los resultados de un experimento aleatorio no son analizados “en bruto”, sino que se les da una representación numérica que facilita su tratamiento. Esto se logra introduciendo variables aleatorias, que asocian cada resultado $\omega\in \Omega$ con un valor numérico o vectorial, y sobre las cuales luego aplicamos técnicas de inferencia estadística.
 
-# Variables Aleatorias
-
 En todo estudio estadístico partimos de un **experimento aleatorio** cuyo conjunto de resultados posibles se denomina **espacio muestral** Ω. Para cuantificar dichos resultados definimos las siguientes estructuras:
 
+## Definición: Variables Aleatorias
 Sea $(\Omega,\mathcal{A},P)$ un espacio de probabilidad. Una **variable aleatoria** es una función $X\colon (\Omega,\mathcal{A})\;\longrightarrow\; (\mathbb{R},\mathcal{B}),$ tal que para todo $B\in\mathcal{B}$ (la $\sigma$-álgebra de Borel en ℝ),  $X^{-1}(B)\;=\;\{\omega\in\Omega : X(\omega)\in B\}\;\in\;\mathcal{A}.$
 
 - Si el espacio muestral Ω es **finito o numerable**, diremos que es un espacio **discreto** y las variables aleatorias asociadas al experimento normalmente estarán definidas como $X\colon \Omega \;\longrightarrow\; \mathbb{Z}.$
@@ -118,8 +118,27 @@ En tres nodos $i=1,2,3$ medimos temperatura $X_{i,1}$, presión $X_{i,2}$ y hume
 
 Con estas definiciones rigurosas disponemos ya de los objetos básicos para, en las siguientes secciones, construir estimadores, estudiar su comportamiento asintótico y contrastar hipótesis sobre la distribución subyacente $P$.
 
-#### 1.2.1 Variables y vectores aleatorios
+
 #### 1.2.2 Distribución de una variable aleatoria. Funciones de distribución, de probabilidad y de densidad
+# Distribución de una Variable Aleatoria
+
+La realización de un experimento aleatorio da lugar a un resultado $\omega\in\Omega$ que es aleatorio. Por lo tanto, $X(\omega)$ es un valor de $\mathbb{R}$ también aleatorio. Es decir, la variable aleatoria $X$ induce una medida de probabilidad en $\mathbb{R}$. A esa medida de probabilidad se le llama **distribución de $X$** o **ley de $X$**. Una de las formas de caracterizar la distribución de una variable aleatoria es dar su función de distribución $F_X$, que está definida así:
+
+$$
+F_X(x) \;=\; P(X \le x)
+\;=\; P\bigl(\{\omega \in \Omega : X(\omega) \le x\}\bigr)
+\;=\; P\bigl(X^{-1}((-\infty, x])\bigr).
+$$
+
+En el caso de que $X$ sea una **variable aleatoria discreta**, es decir, en el caso de que $X$ solo tome una cantidad finita o numerable de valores de $\mathbb{R}$, su distribución también puede caracterizarse por su **función de probabilidad** (o **función de masa de probabilidad**) $f_X$, definida como
+
+$$
+f_X : \mathbb{R} \longrightarrow [0,1],
+\qquad
+f_X(x) = P(X = x).
+$$
+
+Esa función solo es no nula en un conjunto finito o numerable. Supondremos en adelante, sin pérdida de generalidad, que ese conjunto está contenido en $\mathbb{Z}$.
 #### 1.2.3 Esperanza y varianza
 #### 1.2.4 Muestra aleatoria simple
 #### 1.2.5 Modelo paramétrico
