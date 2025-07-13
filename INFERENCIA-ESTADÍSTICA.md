@@ -44,16 +44,7 @@ En esta sección establecemos la base conceptual para el análisis estadístico,
 > “La observación **X** está dada, por lo que no hay incertidumbre tal como la hay en la teoría de probabilidad desarrollada anteriormente en el curso. Antes, fue concebida una estructura \((\Omega, \mathcal{F}, P)\) para enfrentar el que haya incertidumbre acerca del valor de **X**. En el problema estadístico, el valor de **X** ha sido observado, y la incertidumbre radica en otro punto: radica en que existe duda acerca de cuál **P** es la que produjo el valor **X**. En algunas ocasiones se utilizan los términos _incertidumbre estocástica_ e _incertidumbre inductiva_ para distinguir estos dos tipos. Es común que estos se confundan entre sí, porque en estadística matemática la teoría de probabilidad constituye también una de las maneras naturales de afrontar la cuantificación de incertidumbre inductiva. En cualquier caso, el concebir a **P** como medida de probabilidad es la base para formular soluciones a la incertidumbre inductiva. Con este lenguaje, probabilidad y estadística son problemas diferentes y de cierta manera inversos. Teoría de probabilidad tiene que ver con cuantificar incertidumbre acerca de **X** y teoría estadística con cuantificar incertidumbre acerca de **P** a la luz de haber ya observado **X**.”[^1]
 
 - **Incertidumbre estocástica**: duda previa sobre el valor de X, modelada por \((\Omega,\mathcal{F},P)\).  
-- **Incertidumbre inductiva**: tras observar X, la incertidumbre se desplaza a la ley generadora P.  
-[^1]: PPyETDA Notas y Proyectos, _“Se observa una realización… inferir la propiedad desconocida de P…”_  
-…como demuestran los trabajos en colas M/M/1 [Ver referencia 1].
-
----
-
-### Referencias
-
-1. **Gross, D.**, & **Harris, C.** (1998). *Fundamentals of Queueing Theory*. Wiley.
-2. **Papoulis, A.**, (2002). *Probability, Random Variables, and Stochastic Processes*. McGraw-Hill.
+- **Incertidumbre inductiva**: tras observar X, la incertidumbre se desplaza a la ley generadora P [Ver referencia 1].
 
 ---
 
@@ -73,7 +64,17 @@ En esta sección establecemos la base conceptual para el análisis estadístico,
 
 ---
 
-Con esta distinción clara entre dato observado y modelo probabilístico, estamos listos para construir estimadores y desarrollar la inferencia estadística en las secciones siguientes.  
+Con esta distinción clara entre dato observado y modelo probabilístico, estamos listos para construir estimadores y desarrollar la inferencia estadística en las secciones siguientes. 
+
+---
+
+
+
+## Referencias
+
+1. **Reveles, F.**, **Pérez-Abreu, V.**, **Nakamura, M.**, & **Biscay, R.** (2016). *Persistencia, Probabilidad e Inferencia Estadística para Análisis Topológico de Datos*. Centro de Investigación en Matemáticas, A.C. 
+---
+ 
 ### 1.2 Variable aleatoria
 #### 1.2.1 Variables y vectores aleatorios
 #### 1.2.2 Distribución de una variable aleatoria. Funciones de distribución, de probabilidad y de densidad
