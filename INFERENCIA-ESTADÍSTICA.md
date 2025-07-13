@@ -63,19 +63,13 @@ En esta sección establecemos la base conceptual para el análisis estadístico,
 
 Con esta distinción clara entre dato observado y modelo probabilístico, estamos listos para construir estimadores y desarrollar la inferencia estadística en las secciones siguientes. 
 
----
 
-
-
-## Referencias
-
-1. **Reveles, F.**, **Pérez-Abreu, V.**, **Nakamura, M.**, & **Biscay, R.** (2016). *Persistencia, Probabilidad e Inferencia Estadística para Análisis Topológico de Datos*. Centro de Investigación en Matemáticas, A.C. 
 ---
  
 ### 1.2 Variable aleatoria
 Consideramos un experimento aleatorio cuyos resultados pertenecen al espacio muestral Ω. Modelamos este proceso suponiendo que existe una terna $(\Omega, \mathcal{A}, P),$ donde:
 
-- $\Omega$ es el espacio muestraP : 𝒜 → [0,1],  
+- $\Omega$ es el espacio muestra,  
 - $\mathcal{P}(\Omega)$ es el conjunto de partes de Ω,  
 - $\mathcal{A}\in\mathcal{P}(\Omega)$ es una σ-álgebra,  
 - $P\colon \mathcal{A} \to [0,1]$ es una medida de probabilidad que refleja las características aleatorias del experimento realizado.  
@@ -83,6 +77,46 @@ Consideramos un experimento aleatorio cuyos resultados pertenecen al espacio mue
 A esta terna se le llama **espacio de probabilidad**.
 
 Los resultados de un experimento aleatorio no son analizados “en bruto”, sino que se les da una representación numérica que facilita su tratamiento. Esto se logra introduciendo variables aleatorias, que asocian cada resultado $\omega\in \Omega$ con un valor numérico o vectorial, y sobre las cuales luego aplicamos técnicas de inferencia estadística.
+
+# Variables Aleatorias
+
+En todo estudio estadístico partimos de un **experimento aleatorio** cuyo conjunto de resultados posibles se denomina **espacio muestral** Ω. Para cuantificar dichos resultados definimos las siguientes estructuras:
+
+Sea $(\Omega,\mathcal{A},P)$ un espacio de probabilidad. Una **variable aleatoria** es una función $X\colon (\Omega,\mathcal{A})\;\longrightarrow\; (\mathbb{R},\mathcal{B}),$ tal que para todo $B\in\mathcal{B}$ (la $\sigma$-álgebra de Borel en ℝ),  $X^{-1}(B)\;=\;\{\omega\in\Omega : X(\omega)\in B\}\;\in\;\mathcal{A}.$
+
+- Si el espacio muestral Ω es **finito o numerable**, diremos que es un espacio **discreto** y las variables aleatorias asociadas al experimento normalmente estarán definidas como $X\colon \Omega \;\longrightarrow\; \mathbb{Z}.$
+- Si $\Omega$ es **no numerable**, entonces diremos que es un espacio **continuo** y $X\colon \Omega \;\longrightarrow\; \mathbb{R}.$
+---
+
+## Definición: Vector aleatorio
+
+Un **vector aleatorio** de dimensión $n$ es $\mathbf{X} = (X_1,\dots,X_n)\colon(\Omega,\mathcal{A})\longrightarrow(\mathbb{R}^n,\mathcal{B}^n),$ donde cada componente $X_i$ es variable aleatoria y $\mathcal{B}^n$ la $\sigma$-álgebra de Borel en ℝⁿ.
+
+---
+
+## Ejemplos
+
+### Lanzamiento de dos monedas
+
+Sea $\Omega = \{\,CC,\;C-,\;-C,\;--\},  $ donde $C$ = “cara” y $-$ = “cruz”. Podemos definir:  
+$X_1(\omega) = \text{número de caras en }\omega.$
+$X_2(\omega) = 2 - X_1(\omega)\;=\; \text{número de cruces}.$
+$X_3(\omega) = \bigl(X_1(\omega)\bigr)^2.$
+
+Entonces $(X_1,X_2,X_3)$ es un vector aleatorio de dimensión 3.
+
+### Tiempos de servicio en un servidor
+
+Sean $T_i$ los tiempos de servicio (en segundos) de las peticiones $i=1,2,3$. Definimos  
+$\mathbf{T}=(T_1,T_2,T_3),\quad S = T_1 + T_2 + T_3,\quad M = \max\{T_1,T_2,T_3\}.$
+
+### Lecturas de sensores en red distribuida
+
+En tres nodos $i=1,2,3$ medimos temperatura $X_{i,1}$, presión $X_{i,2}$ y humedad $X_{i,3}$. El vector global es $\mathbf{X} = (X_{1,1},X_{1,2},X_{1,3},\,X_{2,1},\dots,X_{3,3}) \in \mathbb{R}^9.$
+
+---
+
+Con estas definiciones rigurosas disponemos ya de los objetos básicos para, en las siguientes secciones, construir estimadores, estudiar su comportamiento asintótico y contrastar hipótesis sobre la distribución subyacente $P$.
 
 #### 1.2.1 Variables y vectores aleatorios
 #### 1.2.2 Distribución de una variable aleatoria. Funciones de distribución, de probabilidad y de densidad
@@ -100,6 +134,17 @@ Los resultados de un experimento aleatorio no son analizados “en bruto”, sin
 #### 1.5.2 Teorema central del límite
 #### 1.5.3 Versiones multivariantes
 ### 1.6 Lista de problemas
+---
+
+
+
+## Referencias
+
+1. **Reveles, F.**, **Pérez-Abreu, V.**, **Nakamura, M.**, & **Biscay, R.** (2016). *Persistencia, Probabilidad e Inferencia Estadística para Análisis Topológico de Datos*. Centro de Investigación en Matemáticas, A.C. 
+2. **Gómez, Guadalupe**, & **Delicado, Pedro** (2006). *Curso de Inferencia y Decisión*. Departament d’Estadística i Investigació Operativa, Universitat Politècnica de Catalunya.
+
+
+
 
 ## 2. Principios para reducir los datos
 ### 2.1 Principio de suficiencia
