@@ -168,6 +168,8 @@ Con esta distinción clara entre dato observado y modelo probabilístico, estamo
 - Casella, G., & Berger, R. L. *Statistical Inference*
 - Rice, J. A. *Mathematical Statistics and Data Analysis*
 - Wasserman, L. *All of Statistics*
+[^1]: PPyETDA Notas y Proyectos, _“Se observa una realización… inferir la propiedad desconocida de P…”_  
+
 
 ### Herramientas computacionales
 
