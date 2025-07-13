@@ -21,8 +21,6 @@ Aquí encontrarás documentación estructurada para facilitar tu comprensión, p
 
 # Índice General
 
-# Índice General
-
 ## 1. Introducción
 ### 1.1 Datos y modelos
 En esta sección establecemos la base conceptual para el análisis estadístico, diferenciando claramente entre el fenómeno aleatorio observado y la medida de probabilidad que lo describe.  
@@ -75,6 +73,17 @@ Con esta distinción clara entre dato observado y modelo probabilístico, estamo
 ---
  
 ### 1.2 Variable aleatoria
+Consideramos un experimento aleatorio cuyos resultados pertenecen al espacio muestral Ω. Modelamos este proceso suponiendo que existe una terna $(\Omega, \mathcal{A}, P),$ donde:
+
+- $\Omega$ es el espacio muestraP : 𝒜 → [0,1],  
+- $\mathcal{P}(\Omega)$ es el conjunto de partes de Ω,  
+- $\mathcal{A}\in\mathcal{P}(\Omega)$ es una σ-álgebra,  
+- $P\colon \mathcal{A} \to [0,1]$ es una medida de probabilidad que refleja las características aleatorias del experimento realizado.  
+
+A esta terna se le llama **espacio de probabilidad**.
+
+Los resultados de un experimento aleatorio no son analizados “en bruto”, sino que se les da una representación numérica que facilita su tratamiento. Esto se logra introduciendo variables aleatorias, que asocian cada resultado $\omega\in \Omega$ con un valor numérico o vectorial, y sobre las cuales luego aplicamos técnicas de inferencia estadística.
+
 #### 1.2.1 Variables y vectores aleatorios
 #### 1.2.2 Distribución de una variable aleatoria. Funciones de distribución, de probabilidad y de densidad
 #### 1.2.3 Esperanza y varianza
