@@ -30,7 +30,8 @@ En esta sección establecemos la base conceptual para el análisis estadístico,
 #### 1.1.1 Fenómeno aleatorio y variable observada
 
 > “Se observa una realización de un fenómeno aleatorio, digamos X. Este puede ser un elemento aleatorio de varios tipos: número (variable aleatoria), un vector de dimensión finita (vector aleatorio), una función, etc.  
-> La premisa principal es que el carácter aleatorio de X se concibe como una realización de un fenómeno aleatorio que tiene una distribución de probabilidad P, donde la distribución P es desconocida ya sea en su totalidad o en algún detalle específico (por ejemplo, su soporte, su media, etc.). Es de interés conocer P. Si la medida de probabilidad P fuese conocida, entonces no hay problema estadístico propiamente, pues el problema estadístico tiene que ver con _inferir_ la propiedad desconocida de P con base en X.” :contentReference[oaicite:0]{index=0}
+> La premisa principal es que el carácter aleatorio de X se concibe como una realización de un fenómeno aleatorio que tiene una distribución de probabilidad P, donde la distribución P es desconocida ya sea en su totalidad o en algún detalle específico (por ejemplo, su soporte, su media, etc.). Es de interés conocer P. Si la medida de probabilidad P fuese conocida, entonces no hay problema estadístico propiamente, pues el problema estadístico tiene que ver con _inferir_ la propiedad desconocida de P con base en X.” [^1]
+[^1]: PPyETDA Notas y Proyectos, _“Se observa una realización… inferir la propiedad desconocida de P…”_  
 
 - **Definición de X**  
   - **X** puede ser un valor real \(X \in \mathbb{R}\), un vector en \(\mathbb{R}^n\), o incluso una función \(\;X: [0,1]\to\mathbb{R}\).  
