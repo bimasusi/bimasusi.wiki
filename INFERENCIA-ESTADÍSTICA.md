@@ -262,8 +262,9 @@ La gráfica muestra cómo evoluciona el valor esperado de \( e^{tX} \) cuando \(
 ---
 
 ### 🧭 ¿Qué se observa en la f.g.m. de una distribución Binomial?
+<img width="480" height="480" alt="mgf_binomial" src="https://github.com/user-attachments/assets/8524edee-0b5c-4938-a9e8-8af0e8c5840c" />
 
-![Gráfica MGF Binomial](../img/mgf_binomial.png)
+![Gráfica MGF Binomial]
 
 #### Preguntas y respuestas
 
@@ -290,8 +291,9 @@ La gráfica muestra cómo evoluciona el valor esperado de \( e^{tX} \) cuando \(
 ---
 
 ### 📈 ¿Cómo se comporta la f.g.m. para la Normal Estándar?
+<img width="480" height="480" alt="mgf_normal" src="https://github.com/user-attachments/assets/e877129d-4235-42d9-baff-7f29d3afc4a7" />
 
-![Gráfica MGF Normal](../img/mgf_normal.png)
+![Gráfica MGF Normal]
 
 #### Preguntas y respuestas
 
