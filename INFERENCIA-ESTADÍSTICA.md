@@ -139,6 +139,42 @@ f_X(x) = P(X = x).
 $$
 
 Esa función solo es no nula en un conjunto finito o numerable. Supondremos en adelante, sin pérdida de generalidad, que ese conjunto está contenido en $\mathbb{Z}$.
+A partir de la función de masa de probabilidad se puede calcular la probabilidad 
+de que la variable aleatoria $X$ tome valores en cualquier elemento $A \subseteq \mathbb{B}$:
+
+$
+P(X \in A) = \sum_{x \in A} f_X(x).
+$
+
+La función de distribución y la función de masa de probabilidad se relacionan 
+de la siguiente forma:
+
+$
+F_X(x) = \sum_{u \leq x} f_X(u), \quad f_X(x) = F_X(x) - F_X(x^-),
+$
+
+donde $F_X(x^-) = \lim_{h \to 0^+} F_X(x - h)$.
+
+Una clase relevante de variables aleatorias no discretas son las que poseen 
+**función de densidad**, es decir, aquellas cuya distribución de probabilidad 
+puede caracterizarse por una función $f_X(x) \geq 0$ que cumple que:
+
+$
+P(X \in A) = \int_{x \in A} f_X(x) \, dx, \quad \text{para todo } A \subseteq \mathbb{B}.
+$
+
+La relación entre $F_X$ y $f_X$ es la siguiente:
+
+$
+F_X(x) = \int_{-\infty}^{x} f_X(u) \, du, \quad f_X(x) = \frac{d}{dx} F_X(x),
+$
+
+salvo quizás en un número finito de puntos $x \in \mathbb{R}$. Las variables 
+aleatorias que poseen función de densidad se llaman **variables aleatorias absolutamente continuas**. 
+Abusando del lenguaje, aquí nos referiremos a ellas como variables aleatorias continuas.
+
+
+
 #### 1.2.3 Esperanza y varianza
 #### 1.2.4 Muestra aleatoria simple
 #### 1.2.5 Modelo paramétrico
