@@ -213,6 +213,120 @@ $M_X^{(k)}(0) = \mathbb{E}(X^k).$
 
 Es por esta última propiedad que esta función se conoce como **función generadora de momentos** (f.g.m.).
 
+🎲 Ejemplo: f.g.m. de la distribución Binomial
+
+Sea $X \sim \text{Binomial}(n, p)$, es decir, la suma de $n$ ensayos de Bernoulli con probabilidad de éxito $p$. La función generadora de momentos es:
+
+$M_X(t) = \mathbb{E}[e^{tX}] = (1 - p + p e^t)^n$
+
+<pre> ```r #
+mgf_binomial <- function(t, n = 10, p = 0.3) {
+  (1 - p + p * exp(t))^n
+}
+
+t_vals <- seq(-3, 3, length.out = 300)
+mgf_vals <- sapply(t_vals, mgf_binomial)
+
+plot(t_vals, mgf_vals, type = "l", lwd = 2,
+     main = expression("F.G.M. para X ~ Binomial(10, 0.3)"),
+     xlab = "t", ylab = expression(M[X](t)))
+grid()
+``` </pre>
+📈 Ejemplo: f.g.m. de la distribución Normal Estándar
+
+Sea $X \sim \mathcal{N}(0, 1)$. Su función generadora de momentos es:
+
+$M_X(t) = \mathbb{E}[e^{tX}] = e^{\frac{t^2}{2}}$
+
+Esta expresión se obtiene usando la forma cerrada del momento de una normal estándar.
+<pre> ```r #
+mgf_normal <- function(t) {
+  exp(t^2 / 2)
+}
+
+t_vals <- seq(-3, 3, length.out = 300)
+mgf_vals <- sapply(t_vals, mgf_normal)
+
+plot(t_vals, mgf_vals, type = "l", lwd = 2,
+     main = expression("F.G.M. para X ~ N(0, 1)"),
+     xlab = "t", ylab = expression(M[X](t)))
+grid()
+``` </pre>
+
+## ❓ Preguntas guía sobre la gráfica de la función generadora de momentos
+
+### 📌 ¿Qué representa la gráfica de la f.g.m. \( M_X(t) \)?
+
+La gráfica muestra cómo evoluciona el valor esperado de \( e^{tX} \) cuando \( t \) varía. Esta función codifica **todos los momentos de la variable aleatoria** \( X \), y por tanto, contiene información completa sobre su distribución (si existe un entorno donde la f.g.m. es finita).
+
+---
+
+### 🧭 ¿Qué se observa en la f.g.m. de una distribución Binomial?
+
+![Gráfica MGF Binomial](../img/mgf_binomial.png)
+
+#### Preguntas y respuestas
+
+- **¿Cómo es el comportamiento de la f.g.m. cerca de \( t = 0 \)?**
+
+  En \( t = 0 \), siempre se cumple que \( M_X(0) = 1 \), ya que:
+
+  \[
+  M_X(0) = \mathbb{E}[e^{0 \cdot X}] = \mathbb{E}[1] = 1
+  \]
+
+- **¿Qué indica la curvatura de la gráfica?**
+
+  La curvatura refleja el crecimiento exponencial de los momentos. Si la curva crece rápidamente hacia la derecha, significa que los momentos (media, varianza, etc.) también crecen con rapidez.
+
+- **¿Por qué la gráfica es convexa?**
+
+  Todas las funciones generadoras de momentos son **estrictamente convexas** en el intervalo donde están definidas. Esto es una consecuencia de que derivadas sucesivas representan momentos positivos.
+
+- **¿Qué pasa si cambio los parámetros \( n \) y \( p \)?**
+
+  Aumentar \( n \) o \( p \) tiende a **elevar** la f.g.m. en el lado derecho, reflejando una mayor media y varianza.
+
+---
+
+### 📈 ¿Cómo se comporta la f.g.m. para la Normal Estándar?
+
+![Gráfica MGF Normal](../img/mgf_normal.png)
+
+#### Preguntas y respuestas
+
+- **¿Por qué es simétrica respecto al eje \( t = 0 \)?**
+
+  Porque la normal estándar es simétrica alrededor de su media \( \mu = 0 \), y su f.g.m. tiene la forma:
+
+  \[
+  M_X(t) = e^{t^2 / 2}
+  \]
+
+  lo cual es una función par: \( M_X(-t) = M_X(t) \).
+
+- **¿Qué tan rápido crece la función?**
+
+  Muy rápido. El crecimiento es exponencial cuadrático. Esto implica que los momentos de la normal crecen rápidamente en magnitud.
+
+- **¿Cómo se relaciona esta gráfica con los momentos de la normal?**
+
+  Derivando sucesivamente la f.g.m. en \( t = 0 \), se obtiene:
+
+  \[
+  \mathbb{E}[X^k] = M_X^{(k)}(0)
+  \]
+
+  Por tanto, la gráfica "encierra" toda la información sobre los momentos.
+
+---
+
+### 🧠 Conclusión para el estudiante
+
+Estas gráficas te permiten **visualizar la información estadística codificada en una variable aleatoria**. La f.g.m. no es solo una herramienta algebraica para obtener momentos, sino una forma poderosa de describir el comportamiento global de la variable.
+
+> **¿Qué pasa si dos variables tienen la misma f.g.m.?**  
+> ¡Tienen la misma distribución! (si la f.g.m. está definida en un entorno de 0).
 
 #### 1.2.5 Muestra aleatoria simple
 #### 1.2.6 Modelo paramétrico
