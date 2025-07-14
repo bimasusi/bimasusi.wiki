@@ -124,61 +124,99 @@ Con estas definiciones rigurosas disponemos ya de los objetos básicos para, en 
 
 La realización de un experimento aleatorio da lugar a un resultado $\omega\in\Omega$ que es aleatorio. Por lo tanto, $X(\omega)$ es un valor de $\mathbb{R}$ también aleatorio. Es decir, la variable aleatoria $X$ induce una medida de probabilidad en $\mathbb{R}$. A esa medida de probabilidad se le llama **distribución de $X$** o **ley de $X$**. Una de las formas de caracterizar la distribución de una variable aleatoria es dar su función de distribución $F_X$, que está definida así:
 
-$$
-F_X(x) \;=\; P(X \le x)
-\;=\; P\bigl(\{\omega \in \Omega : X(\omega) \le x\}\bigr)
-\;=\; P\bigl(X^{-1}((-\infty, x])\bigr).
-$$
+$F_X(x) \;=\; P(X \le x)\;=\; P\bigl(\{\omega \in \Omega : X(\omega) \le x\}\bigr)\;=\; P\bigl(X^{-1}((-\infty, x])\bigr).$$
 
 En el caso de que $X$ sea una **variable aleatoria discreta**, es decir, en el caso de que $X$ solo tome una cantidad finita o numerable de valores de $\mathbb{R}$, su distribución también puede caracterizarse por su **función de probabilidad** (o **función de masa de probabilidad**) $f_X$, definida como
 
-$$
-f_X : \mathbb{R} \longrightarrow [0,1],
-\qquad
-f_X(x) = P(X = x).
-$$
+$$f_X : \mathbb{R} \longrightarrow [0,1],\qquad f_X(x) = P(X = x).$$
 
 Esa función solo es no nula en un conjunto finito o numerable. Supondremos en adelante, sin pérdida de generalidad, que ese conjunto está contenido en $\mathbb{Z}$.
 A partir de la función de masa de probabilidad se puede calcular la probabilidad 
 de que la variable aleatoria $X$ tome valores en cualquier elemento $A \subseteq \mathbb{B}$:
 
-$
-P(X \in A) = \sum_{x \in A} f_X(x).
-$
+$P(X \in A) = \sum_{x \in A} f_X(x).$
 
 La función de distribución y la función de masa de probabilidad se relacionan 
 de la siguiente forma:
 
-$
-F_X(x) = \sum_{u \leq x} f_X(u), \quad f_X(x) = F_X(x) - F_X(x^-),
-$
+$F_X(x) = \sum_{u \leq x} f_X(u), \quad f_X(x) = F_X(x) - F_X(x^-),$ donde $F_X(x^-) = \lim_{h \to 0^+} F_X(x - h)$.
 
-donde $F_X(x^-) = \lim_{h \to 0^+} F_X(x - h)$.
+Una clase relevante de variables aleatorias no discretas son las que poseen **función de densidad**, es decir, aquellas cuya distribución de probabilidad puede caracterizarse por una función $f_X(x) \geq 0$ que cumple que:
 
-Una clase relevante de variables aleatorias no discretas son las que poseen 
-**función de densidad**, es decir, aquellas cuya distribución de probabilidad 
-puede caracterizarse por una función $f_X(x) \geq 0$ que cumple que:
-
-$
-P(X \in A) = \int_{x \in A} f_X(x) \, dx, \quad \text{para todo } A \subseteq \mathbb{B}.
-$
+$P(X \in A) = \int_{x \in A} f_X(x) \, dx, \quad \text{para todo } A \subseteq \mathbb{B}.$
 
 La relación entre $F_X$ y $f_X$ es la siguiente:
 
-$
-F_X(x) = \int_{-\infty}^{x} f_X(u) \, du, \quad f_X(x) = \frac{d}{dx} F_X(x),
-$
+$F_X(x) = \int_{-\infty}^{x} f_X(u) \, du, \quad f_X(x) = \frac{d}{dx} F_X(x),$
 
-salvo quizás en un número finito de puntos $x \in \mathbb{R}$. Las variables 
-aleatorias que poseen función de densidad se llaman **variables aleatorias absolutamente continuas**. 
-Abusando del lenguaje, aquí nos referiremos a ellas como variables aleatorias continuas.
+salvo quizás en un número finito de puntos $x \in \mathbb{R}$. Las variables aleatorias que poseen función de densidad se llaman **variables aleatorias absolutamente continuas**. Abusando del lenguaje, aquí nos referiremos a ellas como variables aleatorias continuas.
 
 
 
 #### 1.2.3 Esperanza y varianza
-#### 1.2.4 Muestra aleatoria simple
-#### 1.2.5 Modelo paramétrico
-#### 1.2.6 Sumas de variables aleatorias
+Si se desea describir totalmente la distribución de probabilidad de una variable aleatoria $X$ acabamos de ver que podemos dar su función de distribución o su función de masa o de densidad, según el caso. Una descripción parcial puede efectuarse calculando algunas características de la variable aleatoria $X$, como por ejemplo medidas de posición o de dispersión. Estudiaremos algunas de ellas.
+
+Se define la **esperanza** de una variable aleatoria $X$ como la integral de Lebesgue de $X$:
+
+$E(X) = \int_{\Omega} X(w) dP(w).$
+
+En el caso de variables aleatorias discretas la esperanza puede calcularse como:
+
+$E(X) = \sum_{w \in \Omega} X(w) P(w) = \sum_{k \in \mathbb{Z}} k P(X = k) = \sum_{k \in \mathbb{Z}} k f_X(k).$
+
+Por otro lado, la esperanza de una variable aleatoria continua se puede calcular así:
+
+$E(X) = \int_{\mathbb{R}} x f_X(x) dx.$
+
+La esperanza de una variable aleatoria $X$ es una medida de posición de $X$: es el centro de gravedad de la distribución de probabilidad de $X$.
+
+Si $h$ es una función medible $h : \mathbb{R} \rightarrow \mathbb{R}$, entonces $Y = h(X)$ es también variable aleatoria y su esperanza se puede calcular a partir de la distribución de $X$:
+
+$E(h(X)) = \int_{\Omega} h(X(w)) dP(w)$ que en el caso de que $X$ sea discreta puede reescribirse como
+
+$E(h(X)) = \sum_{k \in \mathbb{Z}} h(k) f_X(k).$
+
+Si $X$ es una variable aleatoria continua entonces
+
+$E(h(X)) = \int_{\mathbb{R}} h(x) f_X(x) dx.$
+
+Si existe $\mu = E(X)$ y es finita puede definirse una medida de dispersión de la variable aleatoria $X$ a partir de una transformación $h$ de $X$. Es lo que se denomina **varianza** de $X$ y se define así:
+
+$V(X) = E((X - \mu)^2) = E(X^2) - \mu^2 = E(X^2) - (E(X))^2.$
+
+#### 1.2.4 Función generadora de momentos 
+Dada una variable aleatoria $X$, o su función de distribución $F$, vamos a definir otra función generadora, como
+
+$M_X(t) = \mathbb{E}(e^{tX}),$ siempre que este valor esperado exista.
+
+Notemos que cuando $X$ toma valores en los enteros no-negativos, $M_X(t) = \phi_X(e^t)$, donde $\phi_X(s)=E[s^X]=\sum_{k=0}^{\infty}p_ks^k$ para $s\in[0,1]$ es la función generadora de probabilidad (f.g.p.) de la variable $X$, con $p_k=P(X=k)$. Si $X$ está acotada, $M_X$ está bien definida para todo $t$ real; en cambio, si $X$ no está acotada, es posible que el dominio de $M_X$ no sea el conjunto de todos los reales. En todo caso, $\phi$ siempre está definida en cero, y $M(0) = 1$.
+
+Es posible demostrar que si la f.g.m. de la v.a. $X$ existe en un entorno de 0, entonces para todo $k > 0$,
+
+$\mathbb{E}[|X|^k] < \infty.$
+
+Más aún, la serie
+
+$M_X(t) = 
+\mathbb{E}(e^{tX}) 
+= \mathbb{E}\left(1 + \sum_{k=1}^{\infty} \frac{t^k X^k}{k!}\right) 
+= 1 + \sum_{n=1}^{\infty} \frac{t^k}{k!} \mathbb{E}(X^k)
+\tag{5.1}$
+
+es convergente y se puede derivar término a término. Obtenemos
+
+$M'_X(0) = \mathbb{E}(X); \quad M''_X(0) = \mathbb{E}(X^2)$
+
+y en general
+
+$M_X^{(k)}(0) = \mathbb{E}(X^k).$
+
+Es por esta última propiedad que esta función se conoce como **función generadora de momentos** (f.g.m.).
+
+
+#### 1.2.5 Muestra aleatoria simple
+#### 1.2.6 Modelo paramétrico
+#### 1.2.7 Sumas de variables aleatorias
 ### 1.3 Dos familias de distribuciones importantes
 #### 1.3.1 Familias de localización y escala
 #### 1.3.2 Familias exponenciales
