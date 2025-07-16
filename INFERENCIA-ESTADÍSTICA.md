@@ -255,9 +255,9 @@ grid()
 
 ## ❓ Preguntas guía sobre la gráfica de la función generadora de momentos
 
-### 📌 ¿Qué representa la gráfica de la f.g.m. \( M_X(t) \)?
+### 📌 ¿Qué representa la gráfica de la f.g.m. $M_X(t)$?
 
-La gráfica muestra cómo evoluciona el valor esperado de \( e^{tX} \) cuando \( t \) varía. Esta función codifica **todos los momentos de la variable aleatoria** \( X \), y por tanto, contiene información completa sobre su distribución (si existe un entorno donde la f.g.m. es finita).
+La gráfica muestra cómo evoluciona el valor esperado de $e^{tX}$ cuando $t$ varía. Esta función codifica **todos los momentos de la variable aleatoria** $X$, y por tanto, contiene información completa sobre su distribución (si existe un entorno donde la f.g.m. es finita).
 
 ---
 
@@ -268,13 +268,11 @@ La gráfica muestra cómo evoluciona el valor esperado de \( e^{tX} \) cuando \(
 
 #### Preguntas y respuestas
 
-- **¿Cómo es el comportamiento de la f.g.m. cerca de \( t = 0 \)?**
+- **¿Cómo es el comportamiento de la f.g.m. cerca de $t = 0$?**
 
-  En \( t = 0 \), siempre se cumple que \( M_X(0) = 1 \), ya que:
+  En $t = 0$, siempre se cumple que $M_X(0) = 1$, ya que:
 
-  \[
-  M_X(0) = \mathbb{E}[e^{0 \cdot X}] = \mathbb{E}[1] = 1
-  \]
+  $M_X(0) = \mathbb{E}[e^{0 \cdot X}] = \mathbb{E}[1] = 1$
 
 - **¿Qué indica la curvatura de la gráfica?**
 
@@ -284,9 +282,9 @@ La gráfica muestra cómo evoluciona el valor esperado de \( e^{tX} \) cuando \(
 
   Todas las funciones generadoras de momentos son **estrictamente convexas** en el intervalo donde están definidas. Esto es una consecuencia de que derivadas sucesivas representan momentos positivos.
 
-- **¿Qué pasa si cambio los parámetros \( n \) y \( p \)?**
+- **¿Qué pasa si cambio los parámetros $n$ y $p$?**
 
-  Aumentar \( n \) o \( p \) tiende a **elevar** la f.g.m. en el lado derecho, reflejando una mayor media y varianza.
+  Aumentar $ n $ o $p$ tiende a **elevar** la f.g.m. en el lado derecho, reflejando una mayor media y varianza.
 
 ---
 
@@ -297,15 +295,13 @@ La gráfica muestra cómo evoluciona el valor esperado de \( e^{tX} \) cuando \(
 
 #### Preguntas y respuestas
 
-- **¿Por qué es simétrica respecto al eje \( t = 0 \)?**
+- **¿Por qué es simétrica respecto al eje $ t = 0 $?**
 
-  Porque la normal estándar es simétrica alrededor de su media \( \mu = 0 \), y su f.g.m. tiene la forma:
+  Porque la normal estándar es simétrica alrededor de su media $ \mu = 0 $, y su f.g.m. tiene la forma:
 
-  \[
-  M_X(t) = e^{t^2 / 2}
-  \]
+ $M_X(t) = e^{t^2 / 2}$
 
-  lo cual es una función par: \( M_X(-t) = M_X(t) \).
+  lo cual es una función par: $M_X(-t)= M_X(t)$.
 
 - **¿Qué tan rápido crece la función?**
 
@@ -313,22 +309,78 @@ La gráfica muestra cómo evoluciona el valor esperado de \( e^{tX} \) cuando \(
 
 - **¿Cómo se relaciona esta gráfica con los momentos de la normal?**
 
-  Derivando sucesivamente la f.g.m. en \( t = 0 \), se obtiene:
+  Derivando sucesivamente la f.g.m. en $ t = 0 $, se obtiene:
 
-  \[
-  \mathbb{E}[X^k] = M_X^{(k)}(0)
-  \]
+  $\mathbb{E}[X^k] = M_X^{(k)}(0)$
 
   Por tanto, la gráfica "encierra" toda la información sobre los momentos.
 
 ---
 
-### 🧠 Conclusión para el estudiante
+### 🧠 Conclusión 
 
 Estas gráficas te permiten **visualizar la información estadística codificada en una variable aleatoria**. La f.g.m. no es solo una herramienta algebraica para obtener momentos, sino una forma poderosa de describir el comportamiento global de la variable.
 
 > **¿Qué pasa si dos variables tienen la misma f.g.m.?**  
 > ¡Tienen la misma distribución! (si la f.g.m. está definida en un entorno de 0).
+
+## Ejemplo: Distribución uniforme $U(a,b)$
+
+Si 
+$$X \sim U(a,b),$$  
+su densidad es  
+$$f(x) = \frac{1}{b - a}\quad\text{para }a < x < b,$$  
+y su función generadora de momentos viene dada por 
+
+<a id="eq:5.2"></a> 
+<table align="center">
+  <tr>
+    <td align="center">
+$$M(t)= \int_a^b \frac{e^{t x}}{b - a}\,dx= \frac{e^{b t} - e^{a t}}{t\,(b - a)}.$$  
+    </td>
+    <td valign="bottom">
+      (5.2)
+    </td>
+  </tr>
+</table>
+
+En el caso particular de la distribución uniforme en $(0,1)$ se obtiene  
+$$M(t) = \frac{e^t - 1}{t}.$$
+
+---
+
+Para derivar la fórmula [\#(5.2)](#eq:5.2) y obtener los momentos, podemos usar el desarrollo en serie de la función exponencial:
+
+$$M(t)= \frac{1}{t\,(b - a)}\bigl(e^{b t} - e^{a t}\bigr) \\
+= \frac{1}{t\,(b - a)}\Bigl[\bigl(1 + \sum_{n=1}^\infty \tfrac{(b t)^n}{n!}\bigr)
+                    -\bigl(1 + \sum_{n=1}^\infty \tfrac{(a t)^n}{n!}\bigr)\Bigr] \\
+= \frac{1}{b - a}\sum_{n=1}^\infty \frac{b^n - a^n}{n!}\,t^{n-1}.
+$$
+
+Este es el desarrollo de Maclaurin de $M(t)$ en $t=0$; por tanto, sus derivadas en cero satisfacen
+
+<table align="center">
+  <tr>
+    <td align="center">
+$$M^{(k)}(0)= \frac{b^{k+1} - a^{k+1}}{(k+1)\,(b - a)}.$$
+    </td>
+    <td valign="bottom">
+      (5.3)
+    </td>
+  </tr>
+</table>
+En particular:
+
+-  $$M'(0)= \frac{b^2 - a^2}{2\,(b - a)}= \frac{a + b}{2},$$
+  que coincide con $\mathbb{E}(X)$.
+
+-  $$M''(0)= \frac{b^3 - a^3}{3\,(b - a)}= \frac{a + a b + b^2}{3},$$
+
+y un cálculo directo muestra que la varianza es
+
+$$\mathrm{Var}(X)= \mathbb{E}(X^2) - \bigl(\mathbb{E}(X)\bigr)^2= \frac{(a + b)^2}{12}.$$
+
+
 
 #### 1.2.5 Muestra aleatoria simple
 #### 1.2.6 Modelo paramétrico
