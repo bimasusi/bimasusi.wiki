@@ -349,7 +349,7 @@ $$M(t) = \frac{e^t - 1}{t}.$$
 
 ---
 
-Para derivar la fórmula [\#(5.2)](#eq:5.2) y obtener los momentos, podemos usar el desarrollo en serie de la función exponencial:
+Para derivar la fórmula [#(5.2)](#eq:5.2) y obtener los momentos, podemos usar el desarrollo en serie de la función exponencial:
 
 $$M(t)= \frac{1}{t\,(b - a)}\bigl(e^{b t} - e^{a t}\bigr) \\
 = \frac{1}{t\,(b - a)}\Bigl[\bigl(1 + \sum_{n=1}^\infty \tfrac{(b t)^n}{n!}\bigr)
@@ -380,6 +380,56 @@ y un cálculo directo muestra que la varianza es
 
 $$\mathrm{Var}(X)= \mathbb{E}(X^2) - \bigl(\mathbb{E}(X)\bigr)^2= \frac{(a + b)^2}{12}.$$
 
+### Teorema 5.1
+
+Si $X$ tiene función generadora de momentos $M(t)$ que está definida en un entorno $(-a,a)$ de 0, entonces $M(t)$ caracteriza a la distribución de $X$; es decir, si otra variable $Y$ tiene la misma función generadora de momentos, las distribuciones de $X$ e $Y$ coinciden.
+
+---
+
+Si $X,Y$ son variables aleatorias con funciones generadoras de momentos respectivas $M_X$ y $M_Y$ que existen en un dominio común $|t| < d$, entonces la f.g.m. de la suma $X+Y$ está dada por
+<a id="eq:5.5"></a> 
+<table align="center">
+  <tr>
+    <td align="center">
+$$M_{X+Y}(t)= \mathbb{E}\bigl[e^{t(X+Y)}\bigr]= \mathbb{E}\bigl[e^{tX}\,e^{tY}\bigr]=\mathbb{E}\bigl[e^{tX}\bigr]\;\mathbb{E}\bigl[e^{tY}\bigr]= M_X(t)\,M_Y(t).
+\tag{5.5}
+$$
+  </td>
+    <td valign="bottom">
+      (5.5)
+    </td>
+  </tr>
+</table>
+
+Este resultado se extiende a la suma de $n$ variables aleatorias independientes. Si
+
+$$S_n = X_1 + \cdots + X_n,$$
+
+entonces
+
+$$M_{S_n}(t)= \mathbb{E}\bigl[e^{tS_n}\bigr]= \mathbb{E}\Bigl[e^{t\sum_{i=1}^n X_i}\Bigr]= \prod_{i=1}^n\mathbb{E}\bigl[e^{tX_i}\bigr]= \prod_{i=1}^n M_{X_i}(t).$$
+
+La función generadora de momentos resulta particularmente útil cuando consideramos sucesiones de variables aleatorias, como lo muestra el siguiente teorema que enunciamos sin demostración:
+
+---
+
+### Teorema 5.2 (de Continuidad)
+
+Sea $F_n(x)$, $n\ge1$, una sucesión de funciones de distribución con funciones generadoras de momentos respectivas $M_n(t)$, definidas en $|t|<b$. Supongamos que cuando $n\to\infty$,
+
+$$
+M_n(t)\,\longrightarrow\,M(t)
+\quad\text{para }|t|\le a,
+$$
+
+donde $M(t)$ es la función generadora de momentos de la distribución límite $F(x)$. Entonces
+
+$$
+F_n(x)\,\longrightarrow\,F(x)
+\quad\text{cuando }n\to\infty
+$$
+
+para todo punto $x$ en el cual $F$ es continua.
 
 
 #### 1.2.5 Muestra aleatoria simple
